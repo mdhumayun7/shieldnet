@@ -4,8 +4,20 @@ const root = new URL('../../', import.meta.url).href;
 const files = ['common', 'models_v3', 'fusion', 'rule5', 'second', 'lagged', 'audit', 'learn', 'adversary', 'engine'];
 let py, ready, flows = {}, bytes = 0;
 const say = (type, data = {}, move = []) => postMessage({ type, ...data }, move);
+// Loads the large files first, counts the bytes for the progress bar, and hands the same bytes to Python: nothing is downloaded twice
+const kept = new Map(), net = self.fetch.bind(self);
+self.fetch = (u, o) => { const k = String(u.url || u), b = kept.get(k); if (!b) return net(u, o); kept.delete(k); return Promise.resolve(new Response(b, { headers: { 'Content-Type': k.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } })); };
+async function fill() {
+  const F = await (await net(root + 'runtime/files.json')).json(), total = Object.values(F).reduce((a, b) => a + b, 0); let got = 0, last = 0;
+  await Promise.all(Object.keys(F).map(async (f) => {
+    const u = root + 'runtime/' + f, r = await net(u); if (!r.ok) throw new Error(`Failed to load ${f}: ${r.status}`); const R = r.body.getReader(), parts = [];
+    for (;;) { const { done, value } = await R.read(); if (done) break; parts.push(value); got += value.length; if (got - last > 3e5 || got >= total) { last = got; say('bytes', { got, total }); } }
+    kept.set(u, new Blob(parts));
+  }));
+}
 async function start() {
   say('load', { step: 'python' });
+  await fill();
   py = await loadPyodide({ indexURL: root + 'runtime/' });
   say('load', { step: 'libraries' });
   await py.loadPackage(['numpy', 'scikit-learn', 'lightgbm'], { messageCallback: () => {} });

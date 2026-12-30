@@ -1,5 +1,7 @@
 # ShieldNet
 
+By MD Humayun, SVNIT Surat
+
 Website of the ShieldNet study: how the detector finds attacks that nobody has labelled yet and keeps false alarms within a proven limit.
 
 **Open the website: https://mdhumayun7.github.io/shieldnet/**
@@ -18,4 +20,4 @@ To look at the site on your own computer, run `python -m http.server` in this fo
 
 The paper is in preparation and has not been peer reviewed. Third-party parts and their licences: see [`NOTICE.md`](NOTICE.md).
 
-Copyright (c) 2026 Md Humayun. The code and texts of the study are not under an open licence yet; please ask before reusing them.
+Copyright (c) 2026 MD Humayun. The code and texts of the study are not under an open licence yet; please ask before reusing them.

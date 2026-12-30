@@ -1,0 +1,38 @@
+{
+ "learn.py": {
+  "copy": "whole file",
+  "sha256": "f57eaadaa9e38d960db00ff557a698aa7dc7a577c4cbceed762cfa078a8efd9f"
+ },
+ "audit.py": {
+  "copy": "whole file",
+  "sha256": "756f965c2ee3666778a98da59f361b45a25cba5e6756219e9338ac524de42bc2"
+ },
+ "lagged.py": {
+  "copy": "whole file",
+  "sha256": "2c75bb673a49fd18e442804457720fef6c0de86dbfc3674a99bbbf1a9d2c6118"
+ },
+ "second.py": {
+  "copy": "whole file",
+  "sha256": "0dc7c22994141e45442b8ae5f445e2da3e922824150749dcb451652275f53c34"
+ },
+ "fusion.py": {
+  "copy": "whole file",
+  "sha256": "63793ea8d999dbdd458b4a39ed04ad6bdd4b8a4f510d343623fa6fac97dc7cd6"
+ },
+ "rule5.py": {
+  "copy": "whole file",
+  "sha256": "b97a9adc44d35c4b08d3c58cd711ac38a8fa5245b0e03d174a5d4cc90265f07d"
+ },
+ "adversary.py": {
+  "copy": "whole file",
+  "sha256": "6e0c9ded53fa28b0918462041fbe39a2b29b85cb5f099485e654b98eb2143f8c"
+ },
+ "common.py": {
+  "copy": "definitions used by the pipeline: slog",
+  "sha256": "7677eb8a7be2afc1574602ddb44a22e6c0e9240360ec24ddf65bd0721b3e3da3"
+ },
+ "models_v3.py": {
+  "copy": "definitions used by the pipeline: LGBKW, bt, KM",
+  "sha256": "09f5dd7fda8ee835926de24ef36b02a299aea7dc6bb342e66b1f8a41d78f4f1a"
+ }
+}

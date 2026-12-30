@@ -1,0 +1,21 @@
+# ShieldNet
+
+Website of the ShieldNet study: how the detector finds attacks that nobody has labelled yet and keeps false alarms within a proven limit.
+
+**Open the website: https://mdhumayun7.github.io/shieldnet/**
+
+| Page | Content |
+|---|---|
+| [Overview](https://mdhumayun7.github.io/shieldnet/) | What the study is about, with one real stretch of traffic as a picture |
+| [How it works](https://mdhumayun7.github.io/shieldnet/how.html) | The 15 steps with input, processing and output |
+| [Live run](https://mdhumayun7.github.io/shieldnet/demo.html) | The Python code of the study runs in your browser, on real traffic or on your own CSV file |
+| [Results](https://mdhumayun7.github.io/shieldnet/results.html) | All planned tests, passed or not, charts and all tables |
+| [Evidence and limits](https://mdhumayun7.github.io/shieldnet/evidence.html) | Limits, proofs in plain words, datasets, errors found |
+
+The live run executes Python in a web worker (Pyodide). There is no server, and nothing is sent anywhere. The first run loads about 36 MB.
+
+To look at the site on your own computer, run `python -m http.server` in this folder and open http://localhost:8000.
+
+The paper is in preparation and has not been peer reviewed. Third-party parts and their licences: see [`NOTICE.md`](NOTICE.md).
+
+Copyright (c) 2026 Md Humayun. The code and texts of the study are not under an open licence yet; please ask before reusing them.

@@ -316,3 +316,4 @@ svg.chart .halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-l
 .reg li{border-top:1px solid var(--line)}.reg summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;list-style:none}.reg summary::-webkit-details-marker{display:none}.reg summary span::before{content:'+';display:inline-block;width:1.2em;color:var(--ink3)}.reg details[open] summary span::before{content:'−'}
 .reg details p{padding-left:1.2em;margin-bottom:6px}.reg details[open]{padding-bottom:12px}
 .finding aside .lead{font-size:1.16rem}
+@media (max-width:900px){html{scroll-padding-top:112px}.toc{top:92px}.rstep,.stage{scroll-margin-top:0}}

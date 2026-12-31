@@ -1,14 +1,13 @@
 # ShieldNet
 
-By MD Humayun, SVNIT Surat
-
 Website of the ShieldNet study: how the detector finds attacks that nobody has labelled yet and keeps false alarms within a proven limit.
 
 **Open the website: https://mdhumayun7.github.io/shieldnet/**
 
 | Page | Content |
 |---|---|
-| [Overview](https://mdhumayun7.github.io/shieldnet/) | What the study is about, with one real stretch of traffic as a picture |
+| [Overview](https://mdhumayun7.github.io/shieldnet/) | What the study is about, with one real stretch of traffic as a picture and the ten-minute film |
+| [Three levels](https://mdhumayun7.github.io/shieldnet/levels.html) | Why the detector has a bottom, a middle and a top level: one simulation for each, for readers without prior knowledge |
 | [How it works](https://mdhumayun7.github.io/shieldnet/how.html) | The architecture of the paper block by block, the same figure in three dimensions with a tour that follows one attack flow, and 15 steps with input, processing and output |
 | [Live run](https://mdhumayun7.github.io/shieldnet/demo.html) | The Python code of the study runs in your browser, on real traffic or on your own CSV file |
 | [Results](https://mdhumayun7.github.io/shieldnet/results.html) | All planned tests, passed or not, charts and all tables |
@@ -20,4 +19,4 @@ To look at the site on your own computer, run `python -m http.server` in this fo
 
 The paper is in preparation and has not been peer reviewed. Third-party parts and their licences: see [`NOTICE.md`](NOTICE.md).
 
-Copyright (c) 2026 MD Humayun. The code and texts of the study are not under an open licence yet; please ask before reusing them.
+Copyright (c) 2026 Md Humayun. The code and texts of the study are not under an open licence yet; please ask before reusing them.

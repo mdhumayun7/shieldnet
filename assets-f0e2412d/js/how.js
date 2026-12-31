@@ -4,7 +4,7 @@ const L = $$('.stage'), box = $('#stages'), rail = $('#rail'), title = (s) => $(
 const G = [['Before', 1, 5], ['At once', 6, 8], ['When the window closes', 9, 15]];
 rail.innerHTML = G.map(([t, a, b]) => `<h3>${t}</h3><ol>${L.slice(a - 1, b).map((s) => `<li><button type="button" data-i="${+s.dataset.no - 1}"><b>${s.dataset.no}</b><span>${title(s)}</span></button></li>`).join('')}</ol>`).join('');
 let at = 0, all = false;
-const [Y, T, H] = await Promise.all([load('data-50bf623b/story.json').then((r) => r.json()), load('data-50bf623b/trace.json').then((r) => r.json()), openHero()]);
+const [Y, T, H] = await Promise.all([load('data-f0e2412d/story.json').then((r) => r.json()), load('data-f0e2412d/trace.json').then((r) => r.json()), openHero()]);
 const cap = (l) => ({ ...l, name: l.name[0].toUpperCase() + l.name.slice(1) }), drawn = new Set(), code = (f) => Uint8Array.from(H.flag, f);
 const cells = (e, c, dim) => { const v = document.createElement('canvas'); e.className = 'fieldbox'; e.append(v); const f = new Field(v, H.n, H.place, { tint: H.tint, tall: (w) => (w < 600 ? w : .42 * w) }); f.rank = H.rank; f.show({ layout: 'arrival', code: c, dim }); setTimeout(() => f.show({ layout: 'ranked', code: c, dim, time: 1500 }), 250); };
 const DRAW = {
@@ -21,7 +21,7 @@ const DRAW = {
 };
 const pictures = (s) => $$('[data-pic]', s).forEach((e) => { if (drawn.has(e)) return; drawn.add(e); DRAW[e.dataset.pic](e); });
 const show = (i, move = true, push = true) => {
-  at = Math.max(0, Math.min(L.length - 1, i)); const s = L[at]; L.forEach((x) => x.classList.toggle('on', x === s)); $$('button', rail).forEach((b) => { if (+b.dataset.i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); $$('.map a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + s.id));
+  at = Math.max(0, Math.min(L.length - 1, i)); const s = L[at]; L.forEach((x) => x.classList.toggle('on', x === s)); $$('button', rail).forEach((b) => { if (+b.dataset.i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   const p = $('#prev'), n = $('#nextstep'); p.hidden = at === 0; if (at) p.textContent = `Back: ${title(L[at - 1])}`; n.textContent = at < L.length - 1 ? `Next: ${title(L[at + 1])}` : 'Run these steps yourself'; p.style.visibility = at ? '' : 'hidden'; p.hidden = false; pictures(s);
   if (push) history.replaceState(null, '', '#' + s.id); if (move) { (all ? s : $('#steps')).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); s.focus({ preventScroll: true }); }
 };

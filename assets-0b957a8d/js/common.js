@@ -93,7 +93,7 @@ export class Field {
   at(x, y) { const P = this.pos; for (let i = 0; i < this.n; i++) { const s = P[3 * i + 2]; if (x >= P[3 * i] && x < P[3 * i] + s && y >= P[3 * i + 1] && y < P[3 * i + 1] + s) return i; } return -1; }
 }
 // hero.bin: place, rank, flags and size of every flow of the recorded run
-export const openHero = async () => { const b = await load('data-faaed92e/hero.bin').then((r) => r.arrayBuffer()), n = b.byteLength / 6; return { n, place: new Uint16Array(b.slice(0, 2 * n)), rank: new Uint16Array(b.slice(2 * n, 4 * n)), flag: new Uint8Array(b, 4 * n, n), tint: new Uint8Array(b, 5 * n, n) }; };
+export const openHero = async () => { const b = await load('data-0b957a8d/hero.bin').then((r) => r.arrayBuffer()), n = b.byteLength / 6; return { n, place: new Uint16Array(b.slice(0, 2 * n)), rank: new Uint16Array(b.slice(2 * n, 4 * n)), flag: new Uint8Array(b, 4 * n, n), tint: new Uint8Array(b, 5 * n, n) }; };
 export const legend = (el, items) => { const T = { quiet: 'not checked, no alarm; shade: size of the flow', alarm: 'alarm', check: 'checked, harmless', checkhit: 'checked, an attack', hit: 'attack found', false: 'false alarm', miss: 'attack missed' }; el.innerHTML = items.map((k) => `<span><i class="sw ${k}"></i>${T[k]}</span>`).join(''); };
 
 // Tables generated from the paper

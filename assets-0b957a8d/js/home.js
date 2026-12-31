@@ -21,9 +21,10 @@ play.addEventListener('click', () => (playing ? stop() : run()));
 go(0, false); face(); if (!calm) { field.arrive(1800); run(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { stop(); addEventListener('visibilitychange', () => run(), { once: true }); } });
 
-const [C, Y] = await Promise.all([load('data-faaed92e/charts.json').then((r) => r.json()), load('data-faaed92e/story.json').then((r) => r.json())]);
+const [C, Y] = await Promise.all([load('data-0b957a8d/charts.json').then((r) => r.json()), load('data-0b957a8d/story.json').then((r) => r.json())]);
 let set = 'exercise'; const LAB = { exercise: '58 attacks in two live exercises', isp: '42 attack days at a Spanish provider', recent: '11 attacks on three networks' };
 const dots = () => { $('#swarm').innerHTML = swarm(C[set], { w: wide($('#swarm'), 820), label: `${LAB[set]}: detection by the classifier and by ShieldNet` }); };
 $('#sets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; set = b.dataset.k; $$('#sets button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== set; }); dots(); });
 redraw(dots); redraw(() => { $('#lanes').innerHTML = strips(Y.lanes.map((l) => ({ ...l, name: l.name[0].toUpperCase() + l.name.slice(1) })), Y.n, { w: wide($('#lanes'), 760), tall: innerWidth >= 1000 ? 52 : 34, label: 'Places of the 58 Kaiji flows in the ranking by the classifier, by novelty and after 20 to 100 checks' }); });
 auditGame($('#game'), Y.audit);
+$('.chap').addEventListener('click', (e) => { const b = e.target.closest('button'), v = $('#movie'); if (!b) return; const go = () => { v.currentTime = +b.dataset.t; v.play(); }; if (v.readyState) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'metadata'; v.load(); } v.scrollIntoView({ block: 'nearest' }); });

@@ -4,7 +4,7 @@ const L = $$('.stage'), box = $('#stages'), rail = $('#rail'), title = (s) => $(
 const G = [['Before', 1, 5], ['At once', 6, 8], ['When the window closes', 9, 15]];
 rail.innerHTML = G.map(([t, a, b]) => `<h3>${t}</h3><ol>${L.slice(a - 1, b).map((s) => `<li><button type="button" data-i="${+s.dataset.no - 1}"><b>${s.dataset.no}</b><span>${title(s)}</span></button></li>`).join('')}</ol>`).join('');
 let at = 0, all = false;
-const [Y, T, H] = await Promise.all([load('data-c0b7958a/story.json').then((r) => r.json()), load('data-c0b7958a/trace.json').then((r) => r.json()), openHero()]);
+const [Y, T, H] = await Promise.all([load('data-404853d5/story.json').then((r) => r.json()), load('data-404853d5/trace.json').then((r) => r.json()), openHero()]);
 const cap = (l) => ({ ...l, name: l.name[0].toUpperCase() + l.name.slice(1) }), drawn = new Set(), code = (f) => Uint8Array.from(H.flag, f);
 const cells = (e, c, dim) => { const v = document.createElement('canvas'); e.className = 'fieldbox'; e.append(v); const f = new Field(v, H.n, H.place, { tint: H.tint, tall: (w) => (w < 600 ? w : .42 * w) }); f.rank = H.rank; f.show({ layout: 'arrival', code: c, dim }); setTimeout(() => f.show({ layout: 'ranked', code: c, dim, time: 1500 }), 250); };
 const DRAW = {

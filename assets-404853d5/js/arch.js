@@ -1,7 +1,7 @@
 // The two views of the architecture: Figure 1 of the paper with a description of every block, and the same figure lifted into three levels.
 import { $, $$, load, calm } from './common.js';
 const fig = $('#fig1'), arts = $$('.blk'), ids = arts.map((a) => a.id.slice(6)); let at = 0;
-const DATA = load('data-c0b7958a/blocks.json').then((r) => r.json());
+const DATA = load('data-404853d5/blocks.json').then((r) => r.json());
 const ends = (a) => a.split('-');
 function choose(id, move) {
   at = Math.max(0, ids.indexOf(id)); id = ids[at]; arts.forEach((a, i) => a.classList.toggle('on', i === at));

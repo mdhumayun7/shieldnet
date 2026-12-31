@@ -1,5 +1,5 @@
 import { $, $$, load, dumbbell, lines, bars, key, numbers, table, csv, flat, pct } from './common.js';
-const [C, T] = await Promise.all([load('data-1b5feb44/charts.json').then((r) => r.json()), load('data-1b5feb44/tables.json').then((r) => r.json())]), tab = Object.fromEntries(T.map((t) => [t.id, t])), W = () => Math.max(340, Math.min(1090, $('#c-unseen').clientWidth)), small = () => W() < 620;
+const [C, T] = await Promise.all([load('data-f838058b/charts.json').then((r) => r.json()), load('data-f838058b/tables.json').then((r) => r.json())]), tab = Object.fromEntries(T.map((t) => [t.id, t])), W = () => Math.max(340, Math.min(1090, $('#c-unseen').clientWidth)), small = () => W() < 620;
 const press = (box, b) => $$('button', box).forEach((x) => x.setAttribute('aria-pressed', x === b)), rows = (id) => tab[id].rows.map((r) => r.c.map((c) => c[0])), avg = (a) => a.reduce((x, y) => x + y, 0) / a.length, f3 = (v) => v.toFixed(3);
 $('#regf').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press($('#regf'), b); $$('#reg li').forEach((l) => { l.hidden = l.style.display = b.dataset.f && l.dataset.r !== b.dataset.f ? 'none' : ''; }); });
 

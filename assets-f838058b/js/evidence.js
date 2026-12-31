@@ -1,4 +1,4 @@
 import { $, load } from './common.js';
 import { auditGame, timeline, wide, redraw } from './pictures.js';
 const D = JSON.parse($('#years-data').textContent); redraw(() => { $('#years').innerHTML = timeline(D, { w: wide($('#years'), 1100) }); });
-auditGame($('#game'), (await load('data-1b5feb44/story.json').then((r) => r.json())).audit);
+auditGame($('#game'), (await load('data-f838058b/story.json').then((r) => r.json())).audit);

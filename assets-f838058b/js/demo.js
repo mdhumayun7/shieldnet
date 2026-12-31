@@ -1,11 +1,11 @@
-import { $, $$, num, pct, esc, Field, legend, load, calm, histogram, csv, openHero } from './common.js';
+import { $, $$, num, pct, esc, Field, legend, load, calm, histogram, csv, openHero, raise } from './common.js';
 import { strips, wide } from './pictures.js';
-const [REF, REC, WIN, hero] = await Promise.all([load('data-1b5feb44/reference.json').then((r) => r.json()), load('data-1b5feb44/recorded.json').then((r) => r.json()), load('data-1b5feb44/windows.json').then((r) => r.json()), openHero()]);
+const [REF, REC, WIN, hero] = await Promise.all([load('data-f838058b/reference.json').then((r) => r.json()), load('data-f838058b/recorded.json').then((r) => r.json()), load('data-f838058b/windows.json').then((r) => r.json()), openHero()]);
 const NAME = { 'service-probe': 'service probes', 'web-attack': 'web attacks', 'brute-force': 'password guessing', reconnaissance: 'reconnaissance scans', 'lateral-movement': 'lateral movement' }, nm = (a) => NAME[a] || a;
 const FEAT = { packets: 'packets', bytes: 'bytes', bytes_per_packet: 'bytes per packet', payload_packets: 'packets with content', len_mean: 'mean length', len_max: 'longest packet', len_sd: 'spread of lengths', len_distinct: 'different lengths', duration: 'duration (s)', packets_per_s: 'packets per second', bytes_per_s: 'bytes per second', tos: 'type of service', flag_count: 'number of flags' }, fn = (f) => FEAT[f] || f.replace(/^len_(\d)$/, 'length of packet $1').replace(/^flag_(\w+)$/, (_, x) => x.toUpperCase() + ' flag').replace(/_/g, ' ');
 const f2 = (v) => (Number.isInteger(v) ? num(v) : Math.abs(v) >= 100 ? num(Math.round(v)) : Number(v).toFixed(2)), wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
 let worker, ready = false, busy = false, draw = 0, D = {}, views = [], queue = Promise.resolve(), last = '', job = '', field;
-field = new Field($('#field'), hero.n, hero.place, { tint: hero.tint }); legend($('#legend'), ['quiet']);
+field = new Field($('#field'), hero.n, hero.place, { tint: hero.tint }); legend($('#legend'), ['quiet']); raise(field);
 const sizes = (d) => { const j = d.features.indexOf('bytes'), w = d.features.length; if (j < 0) return null; const v = Float64Array.from({ length: d.n }, (_, i) => d.flows[i * w + j]), s = Float64Array.from(v).sort(), Q = [.12, .3, .5, .7, .87, .97].map((q) => s[Math.floor(q * (d.n - 1))]); return Uint8Array.from(v, (x) => Q.filter((q) => x > q).length); };
 
 const about = () => { const [s, a] = $('#attack').value.split('|'), w = WIN[$('#attack').value]; $('#about').textContent = `${num(w.n)} attack flows among 20,000 harmless ones. The classifier has learned ${w.knows.map(nm).join(', ').replace(/, ([^,]*)$/, ' and $1')}, but not ${nm(a)}.`; };
